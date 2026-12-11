@@ -1,0 +1,80 @@
+{
+  "start": "2027-01-04",
+  "end": "2027-01-08",
+  "scheduled_minutes": 360,
+  "blocks": [
+    {
+      "date": "2027-01-04",
+      "task_id": "java",
+      "title": "Java practice problems",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-04",
+      "task_id": "java",
+      "title": "Java practice problems",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-04",
+      "task_id": "java",
+      "title": "Java practice problems",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-05",
+      "task_id": "java",
+      "title": "Java practice problems",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-05",
+      "task_id": "java",
+      "title": "Java practice problems",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-05",
+      "task_id": "calc",
+      "title": "Calculus problem set",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-06",
+      "task_id": "calc",
+      "title": "Calculus problem set",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-06",
+      "task_id": "calc",
+      "title": "Calculus problem set",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-06",
+      "task_id": "design",
+      "title": "Engineering design review",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-07",
+      "task_id": "design",
+      "title": "Engineering design review",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-07",
+      "task_id": "design",
+      "title": "Engineering design review",
+      "minutes": 30
+    },
+    {
+      "date": "2027-01-07",
+      "task_id": "design",
+      "title": "Engineering design review",
+      "minutes": 30
+    }
+  ],
+  "unscheduled": []
+}

@@ -1,4 +1,77 @@
-# AI Academic Workflow Agent
+# StudyFlow — Academic Workflow Agent
+
+**An explainable, deadline-aware study planning application.**
+
+[Live Demo](https://studyflow-academic-agent.sudhakar-yer-5227.chatgpt.site/) · [Web App Source](./web-app) · [Verification](./web-app/VERIFIED.md)
+
+StudyFlow helps students turn assignments, estimated effort, deadlines, and daily availability into a workable schedule. Instead of maintaining a static calendar, it recomputes priorities whenever the user changes a constraint.
+
+## What the demo does
+
+- Add, edit, complete, and remove assignments.
+- Generate a weekly plan through a server-side scheduling API.
+- Adjust daily study capacity and identify deadline risks.
+- View focus sessions, completion metrics, and upcoming work.
+- Save browser-local state, export JSON, and reset synthetic demo data.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  UI[React + TypeScript dashboard] --> API[POST /api/plan]
+  API --> V[Input validation]
+  V --> P[Least-slack scheduling engine]
+  P --> UI
+  UI <--> S[Browser localStorage]
+```
+
+| Layer | Technology |
+| --- | --- |
+| Interface | React, TypeScript, responsive CSS |
+| API | Next.js-compatible route handler |
+| Scheduling | Deterministic least-slack greedy heuristic |
+| Persistence | Browser localStorage |
+| Tests | Node test runner and Python unittest |
+
+The engine allocates study time in up to 30-minute blocks, prioritizing tasks with the least remaining slack and using importance to break ties. It flags work that cannot fit before deadlines. It is an explainable heuristic, not an LLM or an optimality guarantee.
+
+## Run the full-stack web app
+
+Requires Node.js 22.13+.
+
+```sh
+cd web-app
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. For production, run `npm run build` then `npm start`.
+
+```sh
+npm test
+npm run build
+npm run typecheck
+```
+
+**Verified:** 16/16 scheduling tests passed; TypeScript and production build passed. The deployed server API was also confirmed in a browser. See the [verification report](web-app/VERIFIED.md) for scope and limits.
+
+## Repository structure
+
+```text
+web-app/
+  app/                 React dashboard and API route
+  lib/planner.ts       Scheduling and validation logic
+  tests/               Scheduling engine unit tests
+  public/              Favicon
+  README.md            Architecture, API examples, and local setup
+planner.py             Original Python command-line implementation
+sample_tasks.json      Synthetic CLI demo data
+test_planner.py        Original Python tests
+```
+
+The public demo processes input via a server API; assignment records are saved only in your browser, not in a central database. Please use synthetic data.
+
+## Original Python version
 
 A Python task-planning agent that converts deadlines, estimated effort, and daily availability into a prioritized study schedule. This is an AI-assisted 2026 reconstruction of the original academic workflow project; the planning engine uses deterministic heuristics, not an LLM.
 
@@ -41,3 +114,8 @@ The algorithm is deterministic and explainable. It is a greedy heuristic, not a 
 - `planner.py`: validated task model, persistence, scheduling and command line
 - `sample_tasks.json`: synthetic demonstration data
 - `test_planner.py`: unit tests for scheduling, validation and persistence
+
+
+---
+
+This portfolio version is an AI-assisted reconstruction and expansion from December 2026. The source and tests are provided for study, review, and further development.

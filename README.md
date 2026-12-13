@@ -2,7 +2,7 @@
 
 **An explainable, deadline-aware study planning application.**
 
-[Live Demo](https://hansika-studyflow.sudhakar-yer-5227.chatgpt.site/) · [Web App Source](./web-app) · [Verification](./web-app/VERIFIED.md)
+[Live Demo](https://hansika-studyflow.site/) · [Web App Source](./web-app) · [Verification](./web-app/VERIFIED.md)
 
 StudyFlow helps students turn assignments, estimated effort, deadlines, and daily availability into a workable schedule. Instead of maintaining a static calendar, it recomputes priorities whenever the user changes a constraint.
 

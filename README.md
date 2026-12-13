@@ -2,19 +2,21 @@
 
 **An explainable, deadline-aware study planning application.**
 
-[Live Demo](https://hansika-studyflow.site/) · [Web App Source](./web-app) · [Verification](./web-app/VERIFIED.md)
+[Live Demo](https://hansikayeruva.github.io/studyflow/) · [Web App Source](./web-app) · [Verification](./web-app/VERIFIED.md)
 
 StudyFlow helps students turn assignments, estimated effort, deadlines, and daily availability into a workable schedule. Instead of maintaining a static calendar, it recomputes priorities whenever the user changes a constraint.
+
+The GitHub Pages demo runs the scheduling engine locally in the browser; the source repository retains the full-stack API implementation.
 
 ## What the demo does
 
 - Add, edit, complete, and remove assignments.
-- Generate a weekly plan through a server-side scheduling API.
+- Generate a weekly plan using the least-slack scheduling engine.
 - Adjust daily study capacity and identify deadline risks.
 - View focus sessions, completion metrics, and upcoming work.
 - Save browser-local state, export JSON, and reset synthetic demo data.
 
-## Architecture
+## Full-stack architecture
 
 ```mermaid
 flowchart LR
@@ -69,7 +71,7 @@ sample_tasks.json      Synthetic CLI demo data
 test_planner.py        Original Python tests
 ```
 
-The public demo processes input via a server API; assignment records are saved only in your browser, not in a central database. Please use synthetic data.
+The GitHub Pages demo calculates plans and saves assignments locally in your browser. The full-stack source uses a server API for plan calculation; assignment records are saved in the browser, not in a central database. Please use synthetic data.
 
 ## Original Python version
 
